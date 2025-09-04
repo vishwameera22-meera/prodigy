@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Haven</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: background 0.3s, padding 0.3s;
+    }
+
+    nav.scrolled {
+      background: #333;
+      padding: 10px 40px;
+      box-shadow: 0px 3px 6px rgba(0,0,0,0.3);
+    }
+
+    .logo {
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .menu {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .menu li a {
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .menu li a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: -4px;
+      background: yellow;
+      transition: width 0.3s;
+    }
+
+    .menu li a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero section */
+    header {
+      height: 100vh;
+      background: linear-gradient(135deg, #23c0f9 0%, #ff4e50 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    header h1 {
+      font-size: 50px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+    }
+
+    /* Sections */
+    section {
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    #about {
+      background: #ffa7f3;
+    }
+
+    #services {
+      background: #fab1a0;
+    }
+
+    #contact {
+      background: #55efc4;
+    }
+
+    h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #2d3436;
+    }
+
+    p {
+      font-size: 18px;
+      max-width: 700px;
+      margin: auto;
+      color: #2d3436;
+    }
+
+    /* Footer */
+    footer {
+      background: #2d3436;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav id="navbar">
+    <div class="logo">Book Haven</div>
+    <ul class="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Books</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <header id="home">
+    <h1>📚 Welcome to Book Haven – Your Online Book Store</h1>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Book Haven is your one-stop online bookstore with a wide range of genres including Fiction, Technology, Education, and Self-Help. Discover your next favorite book today!</p>
+  </section>
+
+  <!-- Services / Books -->
+  <section id="services">
+    <h2>Our Books</h2>
+    <p>We offer a collection of bestsellers and classics at affordable prices. Explore our categories and find books that inspire you!</p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: support@bookhaven.com | Phone: +91 9876543210</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Book Haven. All Rights Reserved.</p>
+  </footer>
+
+  <!-- JavaScript for scroll effect -->
+  <script>
+    const navbar = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+  </script>
+</body>
+</html>
